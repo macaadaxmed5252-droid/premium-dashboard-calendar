@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Calendar Dashboard</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Plus Jakarta Sans) -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        /* Qurxin dheeri ah oo ku saabsan animation-ka */
+        .day-cell { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    </style>
+</head>
+<body class="bg-gradient-to-tr from-[#0f172a] via-[#1e1b4b] to-[#311042] min-h-screen flex items-center justify-center p-4 md:p-8">
+
+    <!-- Main Large Container -->
+    <div class="w-full max-w-5xl bg-white/[0.03] backdrop-blur-xl rounded-[32px] border border-white/10 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] overflow-hidden flex flex-col md:flex-row min-h-[600px]">
+        
+        <!-- SIDEBAR: Left Panel (Today & Events) -->
+        <div class="w-full md:w-2/5 bg-gradient-to-b from-indigo-600/30 via-purple-600/20 to-transparent p-8 flex flex-col justify-between border-b md:border-b-0 md:border-r border-white/10">
+            <div>
+                <!-- Brand/Logo -->
+                <div class="flex items-center space-x-3 mb-8">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-violet-500 to-fuchsia-500 flex items-center justify-center shadow-lg shadow-indigo-500/30">
+                        <i class="fa-solid fa-calendar-days text-white text-sm"></i>
+                    </div>
+                    <span class="text-sm font-bold tracking-wider uppercase text-slate-300">Chronos Sync</span>
+                </div>
+
+                <!-- Live Clock & Date -->
+                <div class="space-y-2">
+                    <h2 id="live-clock" class="text-5xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">00:00:00</h2>
+                    <p id="today-long-date" class="text-indigo-300 font-medium tracking-wide text-sm uppercase"></p>
+                </div>
+
+                <!-- Divider -->
+                <div class="h-[1px] bg-gradient-to-r from-white/20 to-transparent my-8"></div>
+
+                <!-- Today's Events Schedule -->
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4 flex items-center">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 mr-2 animate-pulse"></span>
+                        Schedule For Today
+                    </h3>
+                    <div id="events-container" class="space-y-3">
+                        <!-- Events dynamically loaded -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer of Sidebar -->
+            <div class="mt-8 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-slate-400">
+                <button id="goto-today-btn" class="flex items-center space-x-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-white transition-all border border-white/10">
+                    <i class="fa-solid fa-circle-dot text-indigo-400"></i>
+                    <span>Back to Today</span>
+                </button>
+                <span class="text-[10px] opacity-50">v2.0 Premium</span>
+            </div>
+        </div>
+
+        <!-- MAIN CALENDAR: Right Panel -->
+        <div class="w-full md:w-3/5 p-8 flex flex-col justify-between">
+            <!-- Calendar Navigation Header -->
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <h2 id="calendar-month-year" class="text-3xl font-extrabold text-white tracking-tight">June 2026</h2>
+                    <p class="text-xs text-slate-400 mt-1">Select any date to view custom workflows.</p>
+                </div>
+                <div class="flex space-x-3">
+                    <button id="prev-month-btn" class="w-11 h-11 rounded-xl bg-white/5 hover:bg-white/10 text-white active:scale-95 border border-white/10 flex items-center justify-center transition-all">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <button id="next-month-btn" class="w-11 h-11 rounded-xl bg-white/5 hover:bg-white/10 text-white active:scale-95 border border-white/10 flex items-center justify-center transition-all">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Weekdays Row -->
+            <div class="grid grid-cols-7 gap-3 text-center text-xs font-bold uppercase tracking-widest text-indigo-300/70 mb-4">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <!-- Days Grid Container -->
+            <div id="calendar-days-grid" class="grid grid-cols-7 gap-3 text-center text-sm font-semibold flex-grow">
+                <!-- Javascript will inject the beautifully styled days here -->
+            </div>
+
+            <!-- Bottom Feature Summary -->
+            <div class="mt-8 grid grid-cols-3 gap-4 pt-6 border-t border-white/5 text-center text-xs text-slate-400">
+                <div class="bg-white/[0.02] p-3 rounded-xl border border-white/5">
+                    <span class="block text-white font-bold text-base mb-1">100%</span>
+                    Responsive Layout
+                </div>
+                <div class="bg-white/[0.02] p-3 rounded-xl border border-white/5">
+                    <span class="block text-emerald-400 font-bold text-base mb-1">Live</span>
+                    Dynamic Events
+                </div>
+                <div class="bg-white/[0.02] p-3 rounded-xl border border-white/5">
+                    <span class="block text-indigo-400 font-bold text-base mb-1">Tailwind</span>
+                    Glassmorphic UI
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Linking JavaScript -->
+    <script src="java.js"></script>
+</body>
+</html>
